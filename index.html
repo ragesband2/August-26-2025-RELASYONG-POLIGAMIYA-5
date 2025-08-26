@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy vs Monogamy Voice Interaction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px #ff6b6b; }
+            50% { box-shadow: 0 0 20px #ff6b6b, 0 0 30px #ff6b6b; }
+        }
+
+        .animate-hue-shift {
+            animation: hueShift 4s linear infinite;
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .clickable {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .clickable:hover {
+            transform: scale(1.05);
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .voice-button {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .voice-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 107, 107, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .voice-button:active::after {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-red-500 to-pink-600 bg-clip-text text-transparent">RELASYONG POLIGAMIYA</h1>
+            <p class="text-xl text-gray-300">Click any text or image to hear AI voices!</p>
+        </header>
+
+        <!-- User Nicknames Section -->
+        <section class="mb-16 bg-gray-900 rounded-lg p-8 shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-yellow-400">Mga Nickname mo (Ikaw):</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Anti-Monogamy -->
+                <div class="bg-red-900 bg-opacity-30 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-red-400">Anti-Monogamy:</h3>
+                    <div class="space-y-3">
+                        <p class="clickable voice-button" data-audio="anti-monogamy-1">"tama tama", "nakakasawa monogamy", "habambuhay na tanga"</p>
+                        <p class="clickable voice-button" data-audio="anti-monogamy-2">"pangit talo ka sa 1 is to 1", "demonyo 1 is to 1 marami masaya"</p>
+                        <p class="clickable voice-button" data-audio="anti-monogamy-3">"monogamy stuck drain putaena lagi nalang"</p>
+                        <p class="clickable voice-button" data-audio="anti-monogamy-4">"90 exes wasak hindi makamove on diba", "oo putangina nila hindi nakakatuwa yun"</p>
+                    </div>
+                </div>
+
+                <!-- Pro-Polygamy -->
+                <div class="bg-green-900 bg-opacity-30 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-green-400">Pro-Polygamy:</h3>
+                    <div class="space-y-3">
+                        <p class="clickable voice-button" data-audio="pro-polygamy-1">"marami kasing cards dun e", "oo polygamy hindi nakakapagod"</p>
+                        <p class="clickable voice-button" data-audio="pro-polygamy-2">"polygamy maraming slots sa casino gets"</p>
+                        <p class="clickable voice-button" data-audio="pro-polygamy-3">"KUNG MAY UMALIS MAY NATITIRA SA PITAKA"</p>
+                        <p class="clickable voice-button" data-audio="pro-polygamy-4">"IPATUPAD NA ITO SA PILIPINAS NGAYON"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keino Hugo Nicknames Section -->
+        <section class="mb-16 bg-gray-900 rounded-lg p-8 shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-blue-400">Mga Nickname ni Keino Hugo:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Pro-Polygamy -->
+                <div class="bg-green-900 bg-opacity-30 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-green-400">Pro-Polygamy:</h3>
+                    <div class="space-y-3">
+                        <p class="clickable voice-button" data-audio="keino-pro-1">"ako rin pre gusto ko mging babaero", "polygamy malupet wala kang talo"</p>
+                        <p class="clickable voice-button" data-audio="keino-pro-2">"ah kaya pala polygamy ang gamot sa kalusugan", "POLYGAMY WORLD ERA"</p>
+                        <p class="clickable voice-button" data-audio="keino-pro-3">"999.9 TRILLION JOWAS MASAYA", "basta pre polygamy tayo"</p>
+                    </div>
+                </div>
+
+                <!-- Anti-Monogamy -->
+                <div class="bg-red-900 bg-opacity-30 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-red-400">Anti-Monogamy:</h3>
+                    <div class="space-y-3">
+                        <p class="clickable voice-button" data-audio="keino-anti-1">"ayaw mo na ng marriage diba", "pagsya palpak pre ayaw mo na"</p>
+                        <p class="clickable voice-button" data-audio="keino-anti-2">"dahil sa 1 is to 1 lang", "so ayaw mo 1 is to 1 utak monogamy tama"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payo at Realisasyon -->
+            <div class="mt-8 bg-purple-900 bg-opacity-30 rounded-lg p-6">
+                <h3 class="text-xl font-semibold mb-4 text-purple-400">Payo at Realisasyon:</h3>
+                <div class="space-y-3">
+                    <p class="clickable voice-button" data-audio="keino-payo-1">"good nakamove on ka na minahal mo na sarili mo"</p>
+                    <p class="clickable voice-button" data-audio="keino-payo-2">"rational think tama utak nalang ganahin mo"</p>
+                    <p class="clickable voice-button" data-audio="keino-payo-3">"self love kasi utak yun e", "edi utak matimbang diba"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Theme Section -->
+        <section class="mb-16 bg-gray-900 rounded-lg p-8 shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-orange-400">PANGUNAHING TEMA:</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Monogamy = Sakit -->
+                <div class="bg-red-900 bg-opacity-30 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-red-400">MONOGAMY = SAKIT:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="clickable voice-button px-3 py-1 bg-red-800 rounded-full text-sm" data-audio="monogamy-sakit-1">"tanga"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-red-800 rounded-full text-sm" data-audio="monogamy-sakit-2">"stuck drain"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-red-800 rounded-full text-sm" data-audio="monogamy-sakit-3">"SEAMANLOLOKO"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-red-800 rounded-full text-sm" data-audio="monogamy-sakit-4">"wasak"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-red-800 rounded-full text-sm" data-audio="monogamy-sakit-5">"putangina"</span>
+                    </div>
+                </div>
+
+                <!-- Polygamy = Solusyon -->
+                <div class="bg-green-900 bg-opacity-30 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-green-400">POLYGAMY = SOLUSYON:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="clickable voice-button px-3 py-1 bg-green-800 rounded-full text-sm" data-audio="polygamy-solusyon-1">"malupet"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-green-800 rounded-full text-sm" data-audio="polygamy-solusyon-2">"wala kang talo"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-green-800 rounded-full text-sm" data-audio="polygamy-solusyon-3">"maraming slots"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-green-800 rounded-full text-sm" data-audio="polygamy-solusyon-4">"gamot sa kalusugan"</span>
+                        <span class="clickable voice-button px-3 py-1 bg-green-800 rounded-full text-sm" data-audio="polygamy-solusyon-5">"999.9 TRILLION JOWAS"</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mantra -->
+            <div class="mt-8 bg-indigo-900 bg-opacity-30 rounded-lg p-6">
+                <h3 class="text-xl font-semibold mb-4 text-indigo-400">MANTRA:</h3>
+                <div class="flex flex-col space-y-2">
+                    <p class="clickable voice-button text-lg italic" data-audio="mantra-1">"Utak pre, move on; puso, hold on."</p>
+                    <p class="clickable voice-button text-lg italic" data-audio="mantra-2">"Kung may umalis, may natitira sa pitaka!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section class="mb-16 bg-gray-900 rounded-lg p-8 shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-cyan-400">KONKLUSYON:</h2>
+            <div class="flex items-center justify-between">
+                <p class="clickable voice-button text-xl" data-audio="konklusion">"Monogamy = DECEPTION. Polygamy = FREEDOM. POLYGAMY WORLD ERA NA!"</p>
+                
+                <!-- Animated Image -->
+                <div class="ml-8">
+                    <img 
+                        src="https://picsum.photos/seed/polygamy-freedom/200/200.jpg" 
+                        alt="Polygamy Freedom" 
+                        class="rounded-full animate-hue-shift animate-glow clickable voice-button"
+                        data-audio="image-conclusion"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Images Section -->
+        <section class="mb-16 bg-gray-900 rounded-lg p-8 shadow-xl">
+            <h2 class="text-2xl font-bold mb-6 text-pink-400">MGA IMAGE:</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <img 
+                    src="https://picsum.photos/seed/polygamy1/150/150.jpg" 
+                    alt="Polygamy Image 1" 
+                    class="rounded-lg animate-hue-shift animate-glow clickable voice-button"
+                    data-audio="image-1"
+                >
+                <img 
+                    src="https://picsum.photos/seed/polygamy2/150/150.jpg" 
+                    alt="Polygamy Image 2" 
+                    class="rounded-lg animate-hue-shift animate-glow clickable voice-button"
+                    data-audio="image-2"
+                >
+                <img 
+                    src="https://picsum.photos/seed/polygamy3/150/150.jpg" 
+                    alt="Polygamy Image 3" 
+                    class="rounded-lg animate-hue-shift animate-glow clickable voice-button"
+                    data-audio="image-3"
+                >
+                <img 
+                    src="https://picsum.photos/seed/polygamy4/150/150.jpg" 
+                    alt="Polygamy Image 4" 
+                    class="rounded-lg animate-hue-shift animate-glow clickable voice-button"
+                    data-audio="image-4"
+                >
+                <img 
+                    src="https://picsum.photos/seed/polygamy5/150/150.jpg" 
+                    alt="Polygamy Image 5" 
+                    class="rounded-lg animate-hue-shift animate-glow clickable voice-button"
+                    data-audio="image-5"
+                >
+                <img 
+                    src="https://picsum.photos/seed/polygamy6/150/150.jpg" 
+                    alt="Polygamy Image 6" 
+                    class="rounded-lg animate-hue-shift animate-glow clickable voice-button"
+                    data-audio="image-6"
+                >
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Audio mapping - Replace with actual audio file URLs
+        const audioMap = {
+            // User Nicknames
+            'anti-monogamy-1': 'https://example.com/audio/anti-monogamy-1.mp3',
+            'anti-monogamy-2': 'https://example.com/audio/anti-monogamy-2.mp3',
+            'anti-monogamy-3': 'https://example.com/audio/anti-monogamy-3.mp3',
+            'anti-monogamy-4': 'https://example.com/audio/anti-monogamy-4.mp3',
+            'pro-polygamy-1': 'https://example.com/audio/pro-polygamy-1.mp3',
+            'pro-polygamy-2': 'https://example.com/audio/pro-polygamy-2.mp3',
+            'pro-polygamy-3': 'https://example.com/audio/pro-polygamy-3.mp3',
+            'pro-polygamy-4': 'https://example.com/audio/pro-polygamy-4.mp3',
+            
+            // Keino Hugo Nicknames
+            'keino-pro-1': 'https://example.com/audio/keino-pro-1.mp3',
+            'keino-pro-2': 'https://example.com/audio/keino-pro-2.mp3',
+            'keino-pro-3': 'https://example.com/audio/keino-pro-3.mp3',
+            'keino-anti-1': 'https://example.com/audio/keino-anti-1.mp3',
+            'keino-anti-2': 'https://example.com/audio/keino-anti-2.mp3',
+            'keino-payo-1': 'https://example.com/audio/keino-payo-1.mp3',
+            'keino-payo-2': 'https://example.com/audio/keino-payo-2.mp3',
+            'keino-payo-3': 'https://example.com/audio/keino-payo-3.mp3',
+            
+            // Main Theme
+            'monogamy-sakit-1': 'https://example.com/audio/monogamy-sakit-1.mp3',
+            'monogamy-sakit-2': 'https://example.com/audio/monogamy-sakit-2.mp3',
+            'monogamy-sakit-3': 'https://example.com/audio/monogamy-sakit-3.mp3',
+            'monogamy-sakit-4': 'https://example.com/audio/monogamy-sakit-4.mp3',
+            'monogamy-sakit-5': 'https://example.com/audio/monogamy-sakit-5.mp3',
+            'polygamy-solusyon-1': 'https://example.com/audio/polygamy-solusyon-1.mp3',
+            'polygamy-solusyon-2': 'https://example.com/audio/polygamy-solusyon-2.mp3',
+            'polygamy-solusyon-3': 'https://example.com/audio/polygamy-solusyon-3.mp3',
+            'polygamy-solusyon-4': 'https://example.com/audio/polygamy-solusyon-4.mp3',
+            'polygamy-solusyon-5': 'https://example.com/audio/polygamy-solusyon-5.mp3',
+            'mantra-1': 'https://example.com/audio/mantra-1.mp3',
+            'mantra-2': 'https://example.com/audio/mantra-2.mp3',
+            
+            // Conclusion
+            'konklusion': 'https://example.com/audio/konklusion.mp3',
+            'image-conclusion': 'https://example.com/audio/image-conclusion.mp3',
+            
+            // Additional Images
+            'image-1': 'https://example.com/audio/image-1.mp3',
+            'image-2': 'https://example.com/audio/image-2.mp3',
+            'image-3': 'https://example.com/audio/image-3.mp3',
+            'image-4': 'https://example.com/audio/image-4.mp3',
+            'image-5': 'https://example.com/audio/image-5.mp3',
+            'image-6': 'https://example.com/audio/image-6.mp3'
+        };
+
+        // Function to play audio
+        function playAudio(audioId) {
+            const audioUrl = audioMap[audioId];
+            if (audioUrl) {
+                const audio = new Audio(audioUrl);
+                audio.play().catch(error => console.log('Audio play failed:', error));
+            } else {
+                console.log('Audio ID not found:', audioId);
+            }
+        }
+
+        // Add click event listeners to all clickable elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const clickableElements = document.querySelectorAll('.clickable');
+            clickableElements.forEach(element => {
+                element.addEventListener('click', () => {
+                    const audioId = element.getAttribute('data-audio');
+                    if (audioId) {
+                        playAudio(audioId);
+                    }
+                });
+            });
+        });
+
+        // Add hover sound effect (optional)
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.classList.contains('clickable')) {
+                // You could add a subtle hover sound here
+            }
+        });
+    </script>
+</body>
+</html>
